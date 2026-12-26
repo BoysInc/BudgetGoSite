@@ -87,6 +87,7 @@ Never commit or push a draft. Mark the topic below as done (`[x]`) with its slug
 - [ ] budget-for-irregular-income: "How to Budget With an Irregular Income"
 - [ ] budget-for-couples: "How to Budget as a Couple Without Fighting About Money"
 - [ ] monthly-budget-categories: "The Budget Categories You Actually Need (and the Ones You Don't)"
+- [x] new-year-budget-2027: "How to Make a New Year Budget for 2027 (With the Math)"
 - [x] holiday-budget: "How to Make a Holiday Budget (With an Example)"
 - [x] how-much-to-spend-on-christmas: "How Much Should You Spend on Christmas Gifts? (With the Math)"
 

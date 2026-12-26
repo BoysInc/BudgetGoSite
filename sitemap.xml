@@ -304,33 +304,39 @@
   <!-- locales:end -->
   <url>
     <loc>https://budgetgo.ai/blog/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://budgetgo.ai/blog/category/inside-budgetgo.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://budgetgo.ai/blog/category/budgeting.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://budgetgo.ai/blog/category/spending.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://budgetgo.ai/blog/category/saving.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://budgetgo.ai/blog/new-year-budget-2027.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://budgetgo.ai/blog/zero-based-budgeting.html</loc>
