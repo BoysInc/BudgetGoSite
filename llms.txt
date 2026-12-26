@@ -21,7 +21,7 @@ Key facts:
 
 ## Pages
 
-- [Home](https://budgetgo.ai/): Product overview: ways to add spending, connected banks, AI sorting, insight stories, analytics, upcoming bills, budget modes, privacy safeguards, and FAQ
+- [Home](https://budgetgo.ai/): Product overview: six short films about everyday money habits, ways to add spending, connected banks, AI sorting, insight stories, analytics, upcoming bills, budget modes, privacy safeguards, and FAQ
 - [Automation setup guide](https://budgetgo.ai/automations.html): Separate iPhone video walkthroughs and written steps for Apple Pay and bank SMS automations in Apple Shortcuts, plus troubleshooting
 - [Apple Pay setup video](https://budgetgo.ai/automations.html#wallet-video): 1 minute 28 seconds, with highlighted taps and pause/full-screen controls
 - [Bank SMS setup video](https://budgetgo.ai/automations.html#sms-video): 1 minute 58 seconds, with highlighted taps and pause/full-screen controls; use a filter specific to your bank

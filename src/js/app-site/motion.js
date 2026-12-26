@@ -15,9 +15,9 @@
   document.fonts.ready.then(function () {
     introHero();
     splitHeadings();
-    inputsStory();
+    dealPosters('.inputs');
     sortingScene();
-    insightsReel();
+    insightPosters();
     analyticsScene();
     phoneScenes();
     privacyWords();
@@ -68,47 +68,8 @@
       const split = new window.SplitText(heading, { type: 'lines' });
       gsap.from(split.lines, { yPercent: 40, opacity: 0, filter: 'blur(8px)', duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: heading, start: 'top 85%' } });
     });
-    document.querySelectorAll('.section-head .lead, .sort__copy .lead, .modes .lead, .reel-intro .lead').forEach(function (el) {
+    document.querySelectorAll('.section-head .lead, .sort__copy .lead, .modes .lead').forEach(function (el) {
       gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
-    });
-  }
-
-  /** Four input methods: pinned and scrubbed on desktop, auto-cycling on small screens. */
-  function inputsStory() {
-    const section = document.querySelector('.inputs');
-    const stage = section.querySelector('.inputs__stage');
-    const steps = Array.from(section.querySelectorAll('.step'));
-    let current = -1;
-
-    function activate(index) {
-      if (index === current) return;
-      current = index;
-      stage.dataset.active = String(index);
-      steps.forEach(function (step, i) { step.classList.toggle('is-active', i === index); });
-      const overlay = stage.querySelector('[data-overlay="' + index + '"]');
-      gsap.fromTo(overlay.querySelectorAll('.file'), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, stagger: 0.1, delay: 0.3, ease: 'back.out(1.6)' });
-    }
-
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px)', function () {
-        ScrollTrigger.create({
-          trigger: section, start: 'top top', end: '+=260%', pin: true, scrub: true,
-          onUpdate: function (self) { activate(Math.min(steps.length - 1, Math.floor(self.progress * steps.length))); }
-        });
-        activate(0);
-    });
-    mm.add('(max-width: 900px)', function () {
-        let timer = 0;
-        let index = 0;
-        activate(0);
-        const trigger = ScrollTrigger.create({
-          trigger: stage, start: 'top 80%', end: 'bottom 20%',
-          onToggle: function (self) {
-            clearInterval(timer);
-            if (self.isActive) timer = setInterval(function () { index = (index + 1) % steps.length; activate(index); }, 3200);
-          }
-        });
-        return function () { clearInterval(timer); trigger.kill(); };
     });
   }
 
@@ -123,13 +84,12 @@
       onEnter: function () {
         const ai = document.querySelector('.sort__ai');
         const status = document.querySelector('[data-sort-status]');
-        ai.classList.add('is-working');
         rows.forEach(function (row, i) {
           // The scan sweeps first, then the category lands as the light passes.
           gsap.delayedCall(0.3 + i * 0.6, function () { row.classList.add('is-scanning'); });
           gsap.delayedCall(0.65 + i * 0.6, function () {
             row.classList.add('is-sorted');
-            if (i === rows.length - 1) { ai.classList.remove('is-working'); ai.classList.add('is-done'); status.textContent = window.BudgetGoI18n.t('Sorted by AI'); }
+            if (i === rows.length - 1) { ai.classList.add('is-done'); status.textContent = window.BudgetGoI18n.t('Sorted by AI'); }
             gsap.fromTo(row, { scale: 1 }, { scale: 1.03, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' });
             const left = rows.length - i - 1;
             count.textContent = left === 0 ? '✓' : String(left);
@@ -140,31 +100,20 @@
     });
   }
 
-  /** Horizontal story reel, pinned while the cards slide past on desktop. */
-  function insightsReel() {
-    const pin = document.querySelector('.insights__pin');
-    const track = pin.querySelector('[data-reel]');
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px)', function () {
-        // Measure to the last panel's edge: scrollWidth drops the track's trailing padding in some browsers.
-        const distance = function () {
-          const last = track.lastElementChild;
-          return Math.max(0, last.offsetLeft + last.offsetWidth + 64 - window.innerWidth);
-        };
-        const tween = gsap.to(track, {
-          x: function () { return -distance(); }, ease: 'none',
-          scrollTrigger: { trigger: pin, start: 'center center', end: function () { return '+=' + distance(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true }
-        });
-        track.querySelectorAll('.story').forEach(function (card) {
-          card.querySelectorAll('.draw').forEach(primeDraw);
-          gsap.timeline({ scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 85%' } })
-            .from(card, { rotate: 6, y: 60, opacity: 0.3, duration: 0.8, ease: 'power3.out' })
-            .to(card.querySelectorAll('.draw'), { strokeDashoffset: 0, duration: 1.2, stagger: 0.12, ease: 'power2.out' }, 0.2)
-            .from(card.querySelectorAll('.story__number'), { yPercent: 30, opacity: 0, duration: 0.8, ease: 'expo.out' }, 0.15)
-            .from(card.querySelectorAll('.story__compare .bar'), { scaleX: 0, duration: 1, stagger: 0.12, ease: 'expo.out' }, 0.3)
-            .from(card.querySelectorAll('.story__bars i'), { scaleY: 0, duration: 0.8, stagger: 0.05, ease: 'back.out(1.6)' }, 0.3);
-        });
-    });
+  /** Deals a section's poster cards in and slides each phone up into its card. */
+  function dealPosters(section) {
+    return gsap.timeline({ scrollTrigger: { trigger: section + ' .posters', start: 'top 80%', once: true } })
+      .from(section + ' .poster', { y: 80, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'expo.out' })
+      .from(section + ' .poster__phone', { yPercent: 25, duration: 1.1, stagger: 0.12, ease: 'expo.out' }, 0.15);
+  }
+
+  /** Plays each story once its phone has arrived. */
+  function insightPosters() {
+    dealPosters('.insights')
+      .from('.week-blocks i', { scaleY: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0.5)
+      .from('.echo b', { yPercent: -60, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'expo.out' }, 0.6)
+      .from('.badge', { scale: 0, rotation: -40, duration: 1, ease: 'back.out(1.6)' }, 0.75)
+      .from('.versus p', { scaleY: 0, duration: 1, stagger: 0.15, ease: 'expo.out' }, 0.9);
   }
 
   function analyticsScene() {

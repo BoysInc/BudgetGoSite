@@ -1,0 +1,85 @@
+/* Poster cards, shared by the input methods and the insights, in the style of the social posts, one plain line above a full-colour story. */
+.insights { padding: clamp(80px, 10vw, 140px) 0; overflow-x: clip; }
+.posters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; width: min(var(--wrap), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.poster { display: flex; flex-direction: column; height: clamp(600px, 52vw, 706px); padding: 30px 26px 0; border-radius: 32px; background: var(--poster); color: var(--poster-ink); overflow: hidden; }
+.poster h3 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.04; letter-spacing: -.045em; }
+.poster p { min-height: 2.9em; margin-top: 14px; color: var(--poster-muted); font-size: 16px; line-height: 1.45; }
+/* The phone runs off the card's lower edge; every story keeps its message above that cut. */
+.poster__phone { position: relative; flex: none; align-self: center; width: min(calc(100% + 54px), 340px); margin-top: -26px; aspect-ratio: 754 / 1639; }
+.poster__phone > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poster--purple { --poster: #7132f5; --poster-ink: #fff; --poster-muted: #ebe2ff; }
+.poster--cream { --poster: var(--cream); --poster-ink: #101010; --poster-muted: #5f5a52; }
+.poster--black { --poster: #26262b; --poster-ink: #fff; --poster-muted: #c9c9c5; }
+.poster--white { --poster: #fff; --poster-ink: #101010; --poster-muted: #5f5a52; }
+.poster--lilac { --poster: #d8beff; --poster-ink: #101010; --poster-muted: #3d2b63; }
+
+@media (max-width: 1100px) {
+  .posters { --edge: var(--gutter); display: flex; width: auto; margin: 0; padding-inline: var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .posters::-webkit-scrollbar { display: none; }
+  .posters:focus-visible { background: rgba(248, 248, 245, .08); }
+  .poster { flex: none; width: min(300px, 78vw); height: 640px; scroll-snap-align: start; }
+}
+.tone-cream .posters:focus-visible { background: rgba(113, 50, 245, .08); }
+
+/* Wide posters: copy beside the phone, two by two, so the pair of poster rows on the page do not repeat. */
+@media (min-width: 901px) {
+  .posters--wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(var(--wrap), calc(100% - var(--gutter) * 2)); margin-inline: auto; padding: 0; overflow: visible; }
+  .posters--wide .poster { flex-direction: row; gap: 12px; width: auto; height: clamp(400px, 34vw, 460px); padding: 38px 24px 0 38px; }
+  .posters--wide .poster__copy { flex: 1; min-width: 0; }
+  .posters--wide .poster h3 { font-size: clamp(30px, 3.2vw, 44px); }
+  /* Other languages have longer single words than English. */
+  html:not([lang="en"]) .posters--wide .poster h3 { font-size: clamp(20px, 2.1vw, 29px); hyphens: auto; }
+  .posters--wide .poster p { font-size: 17px; }
+  .posters--wide .poster__phone { align-self: flex-start; width: min(56%, 310px); margin-top: -34px; }
+}
+
+/* Story screens. Sizes use the screen's own width, so a story scales with its phone. */
+.wrap-story { position: absolute; left: 9.8%; top: 10.2%; width: 80.4%; height: 79.9%; padding: 0; border-radius: 15.4% / 7.1%; container-type: inline-size; background: var(--screen); color: var(--on); overflow: hidden; }
+.wrap-story > * { position: absolute; left: 8cqw; right: 8cqw; }
+.poster .wrap-story p { min-height: 0; margin: 0; color: inherit; }
+.wrap-story__progress { top: 18.5cqw; display: flex; gap: 1.4cqw; }
+.wrap-story__progress i { flex: 1; height: 1.1cqw; border-radius: 1cqw; background: color-mix(in srgb, currentColor 26%, transparent); }
+.wrap-story__progress .done { background: currentColor; }
+.wrap-story__progress .on { background: linear-gradient(90deg, currentColor 45%, transparent 45%), color-mix(in srgb, currentColor 26%, transparent); }
+.poster .wrap-story__title { top: 26cqw; font-size: 12.4cqw; font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+.poster .wrap-story__big { top: 58cqw; font-size: 46cqw; font-weight: 800; line-height: .84; letter-spacing: -.075em; margin-left: -2cqw; white-space: nowrap; }
+.poster .wrap-story__note { top: 101cqw; font-size: 6.4cqw; font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
+
+/* Takeout: this week's block towers over the usual ones. */
+.wrap-story--takeout { --screen: #fff8ec; --on: #101010; }
+.poster .wrap-story--takeout .wrap-story__big { color: #7132f5; }
+.wrap-story > .week-blocks { left: 0; right: 0; bottom: 0; height: 96cqw; display: flex; align-items: flex-end; }
+.week-blocks i { flex: 1; height: var(--h); background: #d8beff; transform-origin: bottom; }
+.week-blocks i:nth-child(even) { background: #b994f5; }
+.week-blocks .now { flex: 1.5; background: #7132f5; }
+
+/* Coffee: one number, poured down the screen. */
+.wrap-story--coffee { --screen: #7132f5; --on: #fff; }
+.wrap-story > .echo { left: 0; right: 0; top: 54cqw; height: 128cqw; }
+.echo b { position: absolute; left: 3cqw; top: calc(var(--i) * 15cqw); font-size: 76cqw; font-weight: 800; line-height: .8; letter-spacing: -.09em; color: var(--c); }
+.echo b:nth-child(1) { --i: 0; --c: #4c1bb3; }
+.echo b:nth-child(2) { --i: 1; --c: #5a22cf; }
+.echo b:nth-child(3) { --i: 2; --c: #9a6bfa; }
+.echo b:nth-child(4) { --i: 3; --c: #d8beff; }
+.echo b:nth-child(5) { --i: 4; --c: #fff8ec; }
+
+.wrap-story > .echo__note { top: 182cqw; display: flex; justify-content: space-between; font-size: 6.4cqw; font-weight: 800; }
+
+/* Pace: a turning seal of approval. */
+.wrap-story--pace { --screen: #d8beff; --on: #101010; }
+.wrap-story > .badge { left: 5cqw; right: 5cqw; top: 57cqw; aspect-ratio: 1; display: grid; place-items: center; color: #fff; text-align: center; }
+.badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #7132f5; animation: seal-turn 40s linear infinite; }
+.badge p { position: relative; display: grid; justify-items: center; }
+.badge b { font-size: 37cqw; font-weight: 800; line-height: .9; letter-spacing: -.075em; }
+.badge span { font-size: 8cqw; font-weight: 800; letter-spacing: -.03em; }
+.poster .wrap-story--pace .wrap-story__note { top: 154cqw; font-size: 8cqw; }
+@keyframes seal-turn { to { transform: rotate(1turn); } }
+
+/* Less: lime means spending went down, as it does in the app. Column heights are to scale. */
+.wrap-story--less { --screen: #101010; --on: #fff; }
+.poster .wrap-story--less .wrap-story__big { color: #98ef5a; }
+.wrap-story > .versus { left: 0; right: 0; bottom: 0; height: 98cqw; display: flex; align-items: flex-end; }
+.poster .versus p { flex: 1; height: var(--h); padding: 5cqw 6cqw; background: #7132f5; color: #fff; font-size: 6.4cqw; font-weight: 800; line-height: 1.15; letter-spacing: -.03em; transform-origin: bottom; }
+.poster .versus .now { background: #98ef5a; color: #101010; }
+
+@media (prefers-reduced-motion: reduce) { .badge svg { animation: none; } }

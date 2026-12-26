@@ -143,6 +143,7 @@ def head(p, title, desc, canonical, og_type, image, ld, noindex=False):
   <link rel="stylesheet" href="{p}src/css/app-site-inner.css?v=20261004" />
   <link rel="stylesheet" href="{p}src/css/language-switcher.css?v=20261008" />
   <link rel="stylesheet" href="{p}src/css/blog.css?v=20261101" />
+  <link rel="stylesheet" href="{p}src/css/app-site-brand.css?v=20261226" />
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 '''
@@ -329,7 +330,7 @@ def listing_page(posts, used, category=None):
     out += f'''<body class="inner-page blog-page" id="top">
 {header(p)}
   <main id="main">
-  <section class="blog-hero" aria-labelledby="blog-title">
+  <section class="blog-hero brand-hero" aria-labelledby="blog-title">
     <div class="container">
       <p class="page-pill">BudgetGo blog</p>
       <h1 id="blog-title">{h1}</h1>
